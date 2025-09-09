@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Image Gallery — Lightbox + Filters</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Responsive Image Gallery</h1>
+        <p class="muted">Click any image to open the lightbox. Use filters to show categories.</p>
+      </div>
+      <div class="muted">Tip: keyboard ← → and Esc supported</div>
+    </header>
+
+    <div class="filters" role="toolbar" aria-label="Image categories">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="nature">Nature</button>
+      <button data-filter="city">City</button>
+      <button data-filter="people">People</button>
+      <button data-filter="abstract">Abstract</button>
+    </div>
+
+    <main class="grid" id="gallery">
+
+      <article class="card" data-category="nature">
+        <img src="/image/image1.jpg" alt="Misty forest" loading="lazy"/>
+        <div class="meta">Misty Forest</div>
+      </article>
+
+      <article class="card" data-category="city">
+        <img src="/image/image2.jpg" alt="City skyline" loading="lazy"/>
+        <div class="meta">City Skyline</div>
+      </article>
+
+      <article class="card" data-category="people">
+        <img src="/image/image3.jpg" alt="Portrait" loading="lazy"/>
+        <div class="meta">Portrait</div>
+      </article>
+
+      <article class="card" data-category="nature">
+        <img src="/image/image4.jpg" alt="Mountains" loading="lazy"/>
+        <div class="meta">Mountain Range</div>
+      </article>
+
+      <article class="card" data-category="abstract">
+        <img src="/image/image5.jpg" alt="Colorful paint" loading="lazy"/>
+        <div class="meta">Color Splash</div>
+      </article>
+
+      <article class="card" data-category="city">
+        <img src="/image/image6.jpg" alt="Night city street" loading="lazy"/>
+        <div class="meta">Night Street</div>
+      </article>
+
+      <article class="card" data-category="people">
+        <img src="/image/image7.jpg" alt="Smiling person" loading="lazy"/>
+        <div class="meta">Smile</div>
+      </article>
+
+      <article class="card" data-category="abstract">
+        <img src="/image/image8.jpg" alt="Abstract shapes" loading="lazy"/>
+        <div class="meta">Shapes</div>
+      </article>
+
+      <article class="card" data-category="nature">
+        <img src="/image/image9.jpg" alt="Lake view" loading="lazy"/>
+        <div class="meta">Lake View</div>
+      </article>
+
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="lightbox-inner fade-in" role="document">
+      <button class="btn close-btn" id="closeBtn" aria-label="Close (Esc)">✕</button>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;min-width:320px;min-height:160px">
+        <img id="lbImage" src="" alt="" />
+      </div>
+      <div class="caption" id="lbCaption"></div>
+
+      <div class="controls" aria-hidden="false">
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" id="prevBtn" aria-label="Previous image">◀ Prev</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" id="nextBtn" aria-label="Next image">Next ▶</button>
+        </div>
+      </div>
+
+      <div class="nav-area" aria-hidden="true">
+        <div id="prevArea"></div>
+        <div id="nextArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
